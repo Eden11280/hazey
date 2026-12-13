@@ -22,7 +22,7 @@ or choose **Check for Updates…** from its menu bar icon. Updates install in pl
 
 ![Hazey on Windows with widgets, the notch and the dock](docs/img/windows.jpg)
 
-1. Download [Hazey.exe](https://github.com/Eden11280/hazey/releases/latest/download/Hazey.exe) and open it.
+1. Download [Hazey.exe](https://github.com/Eden11280/hazey/releases/download/v2.5/Hazey.exe) and open it.
    There's nothing to install.
 2. Windows may say it doesn't recognise the app. Click **More info**, then **Run anyway**.
 
