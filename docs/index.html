@@ -105,16 +105,18 @@ footer { margin-top: 2.5rem; color: var(--soft); font-size: .9375rem; display: f
 
         <section role="tabpanel" id="panel-windows" aria-labelledby="tab-windows" hidden>
           <a class="get" href="https://github.com/Eden11280/hazey/releases/latest/download/Hazey.exe">Download Hazey.exe</a>
-          <p class="needs">54 MB. Needs Windows 11, or 64-bit Windows 10 version 2004 or later.</p>
+          <p class="needs">57 MB. Needs Windows 11, or 64-bit Windows 10 version 2004 or later.</p>
           <p class="note"><strong>This is an early test version.</strong> It hasn’t been tried on a real Windows PC yet, so some things may not work. If something breaks, <a href="https://github.com/Eden11280/hazey/issues">report it on GitHub</a>.</p>
           <h2>Start it</h2>
           <ol>
             <li>Open Hazey.exe. There’s nothing to install.</li>
             <li>Windows may say it doesn’t recognise the app. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
-            <li>Right-click the Hazey icon by the clock to add or remove widgets.</li>
+            <li>Right-click the Hazey icon by the clock to add widgets or open Settings. The dock and the notch can be switched off there too.</li>
           </ol>
+          <h2>Only on Windows</h2>
+          <p>A dock for your apps, files and websites, with 65 cute icons or your own, and a notch at the top of the screen with music, files and your day.</p>
           <h2>Only on Mac for now</h2>
-          <p>Calendar, file tray, terminal, lock screen widgets, saved presets, the live waveform and automatic updates.</p>
+          <p>Calendar, terminal, lock screen widgets and updates that install themselves.</p>
         </section>
       </div>
     </div>
@@ -124,8 +126,16 @@ footer { margin-top: 2.5rem; color: var(--soft); font-size: .9375rem; display: f
       <figcaption>Mac widgets in the light Nothing style, one of 13.</figcaption>
     </figure>
     <figure class="shot" data-for="windows" hidden>
-      <img src="img/windows.jpg" width="1800" height="835" loading="lazy" alt="Hazey widgets for Windows in the dark Nothing style: Signal, Now Playing, Weather, Claude, Time, System, Power, Notes and Timer.">
-      <figcaption>Windows widgets in the dark Nothing style, one of 13.</figcaption>
+      <img src="img/windows.jpg" width="1800" height="1012" loading="lazy" alt="Hazey on Windows: nine widgets in the dark Glass style, the notch at the top of the screen and a dock of cute app icons at the bottom.">
+      <figcaption>Widgets, notch and dock on Windows, in the dark Glass style.</figcaption>
+    </figure>
+    <figure class="shot" data-for="windows" hidden>
+      <img src="img/windows-settings.jpg" width="1800" height="1012" loading="lazy" alt="Two Hazey settings windows: the Dock page in dark, with icon style, position, colours and size, and the Appearance page in light.">
+      <figcaption>Change the dock’s icons, side, colours, size, spacing and zoom in Settings.</figcaption>
+    </figure>
+    <figure class="shot" data-for="windows" hidden>
+      <img src="img/icons.jpg" width="1800" height="701" loading="lazy" alt="The 65 cute icons that come with Hazey, such as a cat for Finder, a fox for Firefox and a frog with headphones for Spotify.">
+      <figcaption>The 65 icons that come with it. Settings, Dock, Save All… writes them out as .ico and .png for your own shortcuts.</figcaption>
     </figure>
   </main>
   <footer>
@@ -143,7 +153,7 @@ function pick(name, opts = {}) {
     const on = n === name, tab = $("tab-" + n);
     tab.setAttribute("aria-selected", on); tab.tabIndex = on ? 0 : -1;
     $("panel-" + n).hidden = !on;
-    document.querySelector(`.shot[data-for=${n}]`).hidden = !on;
+    for (const shot of document.querySelectorAll(`.shot[data-for=${n}]`)) shot.hidden = !on;
   }
   if (opts.focus) $("tab-" + name).focus();
   if (opts.link) history.replaceState(null, "", "#" + name);
